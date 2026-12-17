@@ -136,6 +136,11 @@ Rules defined at server level are inherited by `<VirtualHost>`, `<Location>`, `<
 Since libcoraza 1.8.2, `SecResponseBodyMimeType` adds to the inherited types
 instead of replacing them: put `SecResponseBodyMimeTypesClear` before it to set a
 new list.
+Inherited rules come first, so a directive that Coraza applies while it parses the
+rules only affects the rules that follow it. For example, `SecRxPreFilter On` in a
+`<Location>` has no effect on rules inherited from the server level: put it at the
+top of the main rules file, before the rules it should apply to (such as the CRS
+`Include` lines).
 Setting `Coraza Off` in any context disables inspection for that scope.
 `Coraza On` requires at least one rule directive (`CorazaRules`, `CorazaRulesFile`
 or a `Sec*` directive) somewhere in the server configuration: a configuration
