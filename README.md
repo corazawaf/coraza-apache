@@ -136,6 +136,9 @@ Rules defined at server level are inherited by `<VirtualHost>`, `<Location>`, `<
 Since libcoraza 1.8.2, `SecResponseBodyMimeType` adds to the inherited types
 instead of replacing them: put `SecResponseBodyMimeTypesClear` before it to set a
 new list.
+If no parent sets a type, the first `SecResponseBodyMimeType` replaces the
+default list (`text/plain text/html`): list those types again to keep them
+inspected.
 Inherited rules come first, so a directive that Coraza applies while it parses the
 rules only affects the rules that follow it. For example, `SecRxPreFilter On` in a
 `<Location>` has no effect on rules inherited from the server level: put it at the
