@@ -914,6 +914,7 @@ static const command_rec coraza_directives[] = {
     SEC_DIRECTIVE("SecRequestBodyLimitAction"),
     SEC_DIRECTIVE("SecResponseBodyAccess"),
     SEC_DIRECTIVE("SecResponseBodyMimeType"),
+    SEC_DIRECTIVE("SecResponseBodyMimeTypesClear"),
     SEC_DIRECTIVE("SecResponseBodyLimit"),
     SEC_DIRECTIVE("SecResponseBodyLimitAction"),
     SEC_DIRECTIVE("SecTmpDir"),

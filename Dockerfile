@@ -381,6 +381,7 @@ RUN { \
     echo '# libcoraza. A phase-4 rule on a non-body variable must still deny.'; \
     echo '<Location "/stream-json-mime">'; \
     echo '    SecResponseBodyAccess On'; \
+    echo '    SecResponseBodyMimeTypesClear'; \
     echo '    SecResponseBodyMimeType text/html'; \
     echo '    SecRule ARGS:attack "@streq 1" "id:20811,phase:4,deny,status:403,log"'; \
     echo '</Location>'; \
