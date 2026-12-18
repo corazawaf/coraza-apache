@@ -133,6 +133,17 @@ files that reference relative data file paths. Context: server config, `<Virtual
 **CorazaTransactionId** "..." -- custom transaction ID. Context: server config, `<VirtualHost>`, `<Location>`, `<Directory>`, `.htaccess`.
 
 Rules defined at server level are inherited by `<VirtualHost>`, `<Location>`, `<Directory>`, and `.htaccess`.
+Since libcoraza 1.8.2, `SecResponseBodyMimeType` adds to the inherited types
+instead of replacing them: put `SecResponseBodyMimeTypesClear` before it to set a
+new list.
+If no parent sets a type, the first `SecResponseBodyMimeType` replaces the
+default list (`text/plain text/html`): list those types again to keep them
+inspected.
+Inherited rules come first, so a directive that Coraza applies while it parses the
+rules only affects the rules that follow it. For example, `SecRxPreFilter On` in a
+`<Location>` has no effect on rules inherited from the server level: put it at the
+top of the main rules file, before the rules it should apply to (such as the CRS
+`Include` lines).
 Setting `Coraza Off` in any context disables inspection for that scope.
 `Coraza On` requires at least one rule directive (`CorazaRules`, `CorazaRulesFile`
 or a `Sec*` directive) somewhere in the server configuration: a configuration
@@ -181,8 +192,10 @@ served with the rule's status through Apache's error handling (`ErrorDocument`
 applies); a deny whose status is below 300, other than 201 or 204, is served
 as 403 -- an empty 200 would be cacheable and is not what anyone means by a
 block. `drop`, and `deny,status:444`, close the connection without sending a
-byte; the audit log and the access log record 403 with the message "Access
-denied with connection close", as ModSecurity does on Apache. Under HTTP/2
+byte; the access log records 403 with the message "Access denied with
+connection close", as ModSecurity does on Apache. The audit log records the same
+status, except that since libcoraza 1.8.2 it is the one the rule asked for (200
+for `deny,status:200`, 444 for `deny,status:444`). Under HTTP/2
 the stream is reset while the connection survives (ModSecurity closes the
 whole connection there). A drop decided in
 phase 3 or 4 after the headers have already gone out (streaming body, delay
