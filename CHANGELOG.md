@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.23.0](https://github.com/corazawaf/coraza-apache/compare/v0.22.0...v0.23.0) (2026-12-22)
+
+
+### Bug Fixes
+
+* enforce every intervention; drop closes the connection, sub-300 denies become 403 ([#80](https://github.com/corazawaf/coraza-apache/issues/80)) ([afd8ce3](https://github.com/corazawaf/coraza-apache/commit/afd8ce39ddceca696e11000e3af69d4c584e5751))
+
+
+### Miscellaneous Chores
+
+* debian/changelog for 0.23.0 ([#83](https://github.com/corazawaf/coraza-apache/issues/83)) ([e382f6d](https://github.com/corazawaf/coraza-apache/commit/e382f6d1a88e993a5bb103a0e469ee979d73beba))
+
 ## [0.22.0](https://github.com/corazawaf/coraza-apache/compare/v0.21.0...v0.22.0) (2026-10-07)
 
 
