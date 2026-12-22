@@ -1,3 +1,18 @@
+libapache2-mod-coraza (0.23.0-1) unstable; urgency=medium
+
+  * New upstream release 0.23.0.
+  * Every intervention the engine reports is now enforced. A drop closes the
+    connection without sending a byte (under HTTP/2 only the stream is
+    reset), and a deny with a status below 300, other than 201 or 204, is
+    served as 403. A rule that fires after part of the response has gone out
+    can only cut the connection.
+  * SecResponseBodyMimeTypesClear is accepted as a native directive. With
+    libcoraza 1.8.2, SecResponseBodyMimeType adds to the inherited list, so a
+    location needs it to start a new list.
+  * Built and tested against libcoraza 1.8.2.
+
+ -- Pierre Pomes <pierre.pomes@gmail.com>  Fri, 18 Dec 2026 12:00:00 +0000
+
 libapache2-mod-coraza (0.22.0-1) unstable; urgency=low
 
   * New upstream release 0.22.0.
