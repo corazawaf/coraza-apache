@@ -15,7 +15,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     env:
       # renovate: datasource=github-releases depName=corazawaf/libcoraza
-      LIBCORAZA_VERSION: v1.8.2
+      LIBCORAZA_VERSION: v1.9.0
     strategy:
       matrix:
         arch: [amd64, arm64]
